@@ -1,0 +1,169 @@
+#include "appdata.h"
+#include "loraform.h"
+
+#include <QApplication>
+#include <QComboBox>
+#include <QFile>
+#include <QFont>
+#include <QFrame>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QSettings>
+#include <QTimer>
+#include <QVBoxLayout>
+
+namespace {
+
+const char *AppTitle = "M19 LoRa FCC Test";
+const char *IniFileName = "M19-LoRaFcc.ini";
+const char *LegacyIniFileName = "RV1126-Test.ini";
+
+QString iniPath()
+{
+    return appDataDirectory() + QStringLiteral("/") + QString::fromLatin1(IniFileName);
+}
+
+// Keep the language choice of an existing installation after the rename.
+void migrateLegacySettings()
+{
+    const QString target = iniPath();
+    if (QFile::exists(target))
+        return;
+    const QString sources[] = {
+        appDataDirectory() + QStringLiteral("/") + QString::fromLatin1(LegacyIniFileName),
+        QApplication::applicationDirPath() + QStringLiteral("/") + QString::fromLatin1(LegacyIniFileName),
+    };
+    for (const QString &source : sources) {
+        if (QFile::exists(source) && QFile::copy(source, target))
+            return;
+    }
+}
+
+class MainWindow : public QWidget {
+public:
+    explicit MainWindow(bool english) : english_(english)
+    {
+        setObjectName(QStringLiteral("root"));
+        setWindowTitle(QString::fromLatin1(AppTitle));
+
+        auto *root = new QVBoxLayout(this);
+        root->setContentsMargins(18, 14, 18, 14);
+        root->setSpacing(10);
+
+        auto *heading = new QVBoxLayout;
+        heading->setSpacing(2);
+        title_ = new QLabel;
+        title_->setObjectName(QStringLiteral("title"));
+        subtitle_ = new QLabel;
+        subtitle_->setObjectName(QStringLiteral("subtitle"));
+        heading->addWidget(title_);
+        heading->addWidget(subtitle_);
+
+        auto *header = new QHBoxLayout;
+        header->setSpacing(8);
+        header->addLayout(heading);
+        header->addStretch(1);
+        languageLabel_ = new QLabel;
+        languageLabel_->setObjectName(QStringLiteral("languageLabel"));
+        language_ = new QComboBox;
+        language_->addItem(QStringLiteral("简体中文"));
+        language_->addItem(QStringLiteral("English"));
+        language_->setCurrentIndex(english_ ? 1 : 0);
+        header->addWidget(languageLabel_, 0, Qt::AlignBottom);
+        header->addWidget(language_, 0, Qt::AlignBottom);
+        root->addLayout(header);
+
+        auto *divider = new QFrame;
+        divider->setObjectName(QStringLiteral("headerLine"));
+        divider->setFixedHeight(1);
+        root->addWidget(divider);
+
+        lora_ = new LoRaForm;
+        root->addWidget(lora_, 1);
+
+        connect(language_, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged),
+                this, [this](int index) {
+                    const bool english = index == 1;
+                    if (english == english_)
+                        return;
+                    english_ = english;
+                    retranslate();
+                    QSettings settings(iniPath(), QSettings::IniFormat);
+                    settings.setValue(QStringLiteral("language"), english ? QStringLiteral("en")
+                                                                        : QStringLiteral("zh"));
+                });
+
+        retranslate();
+        resize(1220, 860);
+    }
+
+    void selectTab(int index) { lora_->setActiveTab(index); }
+
+private:
+    void retranslate()
+    {
+        title_->setText(QString::fromLatin1(AppTitle));
+        subtitle_->setText(english_ ? QStringLiteral("USB Serial   /   LoRa FCC testing")
+                                    : QStringLiteral("USB 串口   /   LoRa FCC 测试"));
+        languageLabel_->setText(english_ ? QStringLiteral("Language") : QStringLiteral("语言"));
+        lora_->setEnglish(english_);
+    }
+
+    bool english_ = false;
+    QLabel *title_ = nullptr;
+    QLabel *subtitle_ = nullptr;
+    QLabel *languageLabel_ = nullptr;
+    QComboBox *language_ = nullptr;
+    LoRaForm *lora_ = nullptr;
+};
+
+} // namespace
+
+int main(int argc, char **argv)
+{
+    QApplication app(argc, argv);
+    app.setOrganizationName(QStringLiteral("Faust"));
+    app.setApplicationName(QString::fromLatin1(AppTitle));
+    app.setFont(QFont(QStringLiteral("Microsoft YaHei UI"), 10));
+    if (!QDir().mkpath(appDataDirectory()))
+        qWarning("Could not create the M19-LoRaFcc data directory");
+    migrateLegacySettings();
+
+    const QSettings settings(iniPath(), QSettings::IniFormat);
+    const bool english = settings.value(QStringLiteral("language"), QStringLiteral("zh")).toString()
+                         == QStringLiteral("en");
+
+    MainWindow window(english);
+    window.setStyleSheet(QStringLiteral(
+        "QWidget#root{background:#f6f7f4;}"
+        "QLabel#title{font-size:17px;font-weight:bold;color:#1b2116;}"
+        "QLabel#subtitle{font-size:13px;color:#7a8273;}"
+        "QLabel#languageLabel{font-size:13px;color:#7a8273;}"
+        "QFrame#headerLine{background:#e4e7de;border:0px;}"
+        "QComboBox{background:#ffffff;color:#242b1c;font-size:13px;border:1px solid #dcdfd4;"
+        "border-radius:6px;min-height:28px;padding:1px 8px;}"
+        "QComboBox QAbstractItemView{background:#ffffff;color:#242b1c;font-size:13px;"
+        "border:1px solid #dcdfd4;selection-background-color:#eef7d4;selection-color:#242b1c;}"));
+    window.show();
+
+    // Dev helper: `M19-LoRaFcc.exe --screenshot out.png` renders the window once
+    // and exits, so the layout can be checked without an external capture tool.
+    const QStringList arguments = app.arguments();
+    const int tabIndex = arguments.indexOf(QStringLiteral("--tab"));
+    if (tabIndex >= 0 && tabIndex + 1 < arguments.size())
+        window.selectTab(arguments.at(tabIndex + 1).toInt());
+
+    const int shotIndex = arguments.indexOf(QStringLiteral("--screenshot"));
+    if (shotIndex >= 0 && shotIndex + 1 < arguments.size()) {
+        const QString path = arguments.at(shotIndex + 1);
+        QTimer *shot = new QTimer(&window);
+        shot->setSingleShot(true);
+        QObject::connect(shot, &QTimer::timeout, [&window, path]() {
+            window.grab().save(path);
+            qApp->quit();
+        });
+        shot->start(900);
+    }
+
+    return app.exec();
+}
