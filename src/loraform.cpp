@@ -73,29 +73,29 @@ QString loraStyleSheet()
     return QStringLiteral(
         "QWidget#loraPage{background:#f6f7f4;}"
         "QFrame#card{background:#ffffff;border:1px solid #e3e6dc;border-radius:10px;}"
-        "QLabel#cardTitle{color:#20261a;font-weight:bold;font-size:14px;"
+        "QLabel#cardTitle{color:#20261a;font-weight:bold;font-size:16px;"
         "border-bottom:1px solid #eceee6;padding-bottom:6px;}"
-        "QLabel#fieldLabel{color:#6c7466;font-size:13px;}"
-        "QLabel#fieldStrong{color:#3d4a2c;font-size:13px;font-weight:bold;}"
-        "QLabel#hintLabel{color:#8a9184;font-size:13px;}"
-        "QLabel#linkLabel{font-size:13px;}"
-        "QLineEdit,QSpinBox,QDoubleSpinBox{background:#ffffff;color:#242b1c;font-size:14px;"
-        "border:1px solid #dcdfd4;border-radius:6px;min-height:30px;padding:1px 8px;"
+        "QLabel#fieldLabel{color:#6c7466;font-size:15px;}"
+        "QLabel#fieldStrong{color:#3d4a2c;font-size:15px;font-weight:bold;}"
+        "QLabel#hintLabel{color:#8a9184;font-size:15px;}"
+        "QLabel#linkLabel{font-size:15px;}"
+        "QLineEdit,QSpinBox,QDoubleSpinBox{background:#ffffff;color:#242b1c;font-size:16px;"
+        "border:1px solid #dcdfd4;border-radius:6px;min-height:34px;padding:2px 8px;"
         "selection-background-color:#dcefa9;selection-color:#242b1c;}"
         "QLineEdit:focus,QSpinBox:focus,QDoubleSpinBox:focus{border:1px solid #a9ce4e;}"
-        "QComboBox{background:#ffffff;color:#242b1c;font-size:14px;border:1px solid #dcdfd4;"
-        "border-radius:6px;min-height:30px;padding:1px 8px;}"
+        "QComboBox{background:#ffffff;color:#242b1c;font-size:16px;border:1px solid #dcdfd4;"
+        "border-radius:6px;min-height:34px;padding:2px 8px;}"
         "QComboBox:focus{border:1px solid #a9ce4e;}"
-        "QComboBox::drop-down{border:0px;width:18px;}"
-        "QComboBox QAbstractItemView{background:#ffffff;color:#242b1c;font-size:14px;"
+        "QComboBox::drop-down{border:0px;width:22px;}"
+        "QComboBox QAbstractItemView{background:#ffffff;color:#242b1c;font-size:16px;"
         "border:1px solid #dcdfd4;selection-background-color:#eef7d4;selection-color:#242b1c;"
         "outline:0px;}"
-        "QCheckBox{color:#4c5446;font-size:13px;}"
-        "QCheckBox::indicator{width:14px;height:14px;border:1px solid #cdd2c4;"
+        "QCheckBox{color:#4c5446;font-size:15px;}"
+        "QCheckBox::indicator{width:16px;height:16px;border:1px solid #cdd2c4;"
         "border-radius:3px;background:#ffffff;}"
         "QCheckBox::indicator:checked{background:#c9f05a;border:1px solid #a9d64a;}"
-        "QPushButton{background:#ffffff;color:#3a4232;font-size:14px;border:1px solid #dcdfd4;"
-        "border-radius:6px;min-height:32px;padding:1px 12px;}"
+        "QPushButton{background:#ffffff;color:#3a4232;font-size:16px;border:1px solid #dcdfd4;"
+        "border-radius:6px;min-height:36px;padding:2px 14px;}"
         "QPushButton:hover{background:#f5f7ee;}"
         "QPushButton:pressed{background:#edf1e2;}"
         "QPushButton:disabled{background:#f7f8f3;color:#a9aea2;border-color:#e7e9e1;}"
@@ -109,23 +109,23 @@ QString loraStyleSheet()
         "QPushButton#stopButton:hover{background:#fdf1ef;}"
         "QPushButton#stopButton:pressed{background:#fae7e3;}"
         "QPushButton#stopButton:disabled{background:#f7f8f3;color:#c6b6b2;border-color:#eae7e1;}"
-        "QPushButton#tinyButton{min-height:30px;padding:1px 10px;}"
-        "QPlainTextEdit#logView{background:#fcfdf8;color:#2c3327;font-size:14px;"
+        "QPushButton#tinyButton{min-height:34px;padding:2px 12px;}"
+        "QPlainTextEdit#logView{background:#fcfdf8;color:#2c3327;font-size:16px;"
         "border:1px solid #e3e6dc;border-radius:8px;padding:6px;"
         "selection-background-color:#e2f3bd;selection-color:#2c3327;}"
-        "QTableWidget#rxTable{background:#ffffff;color:#2c3327;font-size:14px;"
+        "QTableWidget#rxTable{background:#ffffff;color:#2c3327;font-size:16px;"
         "border:1px solid #e3e6dc;border-radius:8px;gridline-color:#eef0e7;"
         "selection-background-color:#eef7d4;selection-color:#2c3327;}"
         "QTableWidget#rxTable QHeaderView::section{background:#f6f7f1;color:#5d6557;"
-        "font-size:13px;border:0px;border-bottom:1px solid #e6e9df;padding:4px 6px;}"
+        "font-size:15px;border:0px;border-bottom:1px solid #e6e9df;padding:6px 8px;}"
         "QTableWidget#rxTable QTableCornerButton::section{background:#f6f7f1;border:0px;}"
         "QWidget#statusBar{background:#ffffff;border:1px solid #e3e6dc;border-radius:10px;}"
         "QTextBrowser#helpView{background:#ffffff;border:0px;padding:0px;}"
         "QTabWidget#loraTabs::pane{background:transparent;border:0px;}"
         "QTabWidget#loraTabs QStackedWidget{background:transparent;}"
         "QTabWidget#loraTabs QTabBar{background:transparent;}"
-        "QTabWidget#loraTabs QTabBar::tab{background:transparent;color:#6d7466;font-size:14px;"
-        "padding:9px 18px;margin-right:2px;border:0px;border-bottom:2px solid transparent;}"
+        "QTabWidget#loraTabs QTabBar::tab{background:transparent;color:#6d7466;font-size:16px;"
+        "padding:11px 20px;margin-right:2px;border:0px;border-bottom:2px solid transparent;}"
         "QTabWidget#loraTabs QTabBar::tab:hover{color:#3a4232;}"
         "QTabWidget#loraTabs QTabBar::tab:selected{color:#4f7a12;font-weight:bold;"
         "border-bottom:2px solid #a9d64a;}");
@@ -200,8 +200,14 @@ LoRaForm::LoRaForm(QWidget *parent)
     autoStatus_->setChecked(settings.value(QStringLiteral("autoStatus"), true).toBool());
 
     connect(&port_, &QSerialPort::readyRead, this, [this] { readSerial(); });
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    // Qt 6 removed the old `error` signal overload; `errorOccurred` is the same thing.
+    connect(&port_, &QSerialPort::errorOccurred,
+            this, [this](QSerialPort::SerialPortError error) { handleSerialError(error); });
+#else
     connect(&port_, static_cast<void (QSerialPort::*)(QSerialPort::SerialPortError)>(&QSerialPort::error),
             this, [this](QSerialPort::SerialPortError error) { handleSerialError(error); });
+#endif
 
     setCommandEnabled(false);
     updateLinkLabel();
@@ -249,7 +255,7 @@ LoRaForm::Card LoRaForm::makeCard(const char *zh, const char *en)
     card.frame = new QFrame(this);
     card.frame->setObjectName(QStringLiteral("card"));
     card.body = new QVBoxLayout(card.frame);
-    card.body->setContentsMargins(14, 10, 14, 12);
+    card.body->setContentsMargins(16, 12, 16, 14);
     card.body->setSpacing(8);
 
     auto *title = new QLabel(card.frame);
@@ -272,7 +278,7 @@ QPushButton *LoRaForm::pushButton(const char *zh, const char *en, const char *st
     auto *button = new QPushButton;
     if (styleName)
         button->setObjectName(QString::fromLatin1(styleName));
-    button->setMinimumWidth(74);
+    button->setMinimumWidth(84);
     button->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Fixed);
     bindText(button, zh, en);
     return button;
@@ -287,11 +293,11 @@ QFrame *LoRaForm::buildConnectionCard()
     row->setSpacing(8);
     row->addWidget(fieldLabel("端口", "Port"));
     portCombo_ = new QComboBox;
-    portCombo_->setMinimumWidth(360);
+    portCombo_->setMinimumWidth(400);
     portCombo_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     row->addWidget(portCombo_, 1);
     refreshButton_ = pushButton("刷新", "Refresh", "tinyButton");
-    refreshButton_->setMinimumWidth(78);
+    refreshButton_->setMinimumWidth(88);
     row->addWidget(refreshButton_);
     card.body->addLayout(row);
 
@@ -302,10 +308,10 @@ QFrame *LoRaForm::buildConnectionCard()
     baudCombo_->setEditable(true);
     baudCombo_->addItems(baudRates());
     baudCombo_->setEditText(QStringLiteral("115200"));
-    baudCombo_->setMinimumWidth(120);
+    baudCombo_->setMinimumWidth(132);
     row2->addWidget(baudCombo_);
     openButton_ = pushButton("打开", "Open", "txButton");
-    openButton_->setMinimumWidth(96);
+    openButton_->setMinimumWidth(104);
     row2->addWidget(openButton_);
     row2->addStretch(1);
     card.body->addLayout(row2);
@@ -354,12 +360,12 @@ QWidget *LoRaForm::buildStatusBar()
     bar->setObjectName(QStringLiteral("statusBar"));
 
     auto *row = new QHBoxLayout(bar);
-    row->setContentsMargins(14, 8, 14, 8);
+    row->setContentsMargins(16, 10, 16, 10);
     row->setSpacing(14);
 
     linkLabel_ = new QLabel;
     linkLabel_->setObjectName(QStringLiteral("linkLabel"));
-    linkLabel_->setMinimumWidth(110);
+    linkLabel_->setMinimumWidth(132);
     row->addWidget(linkLabel_);
 
     activityLabel_ = new QLabel;
@@ -367,7 +373,7 @@ QWidget *LoRaForm::buildStatusBar()
     row->addWidget(activityLabel_, 1);
 
     stopAllButton_ = pushButton("停止发射 / 接收", "Stop TX / RX", "stopButton");
-    stopAllButton_->setMinimumWidth(150);
+    stopAllButton_->setMinimumWidth(170);
     stopAllButton_->setToolTip(QStringLiteral("stop_tx / stop_rx"));
     row->addWidget(stopAllButton_);
 
@@ -433,7 +439,7 @@ QFrame *LoRaForm::buildParameterCard()
     bwCombo_ = new QComboBox;
     bwCombo_->addItems(bandwidths());
     bwCombo_->setCurrentIndex(bandwidths().indexOf(QStringLiteral("125")));
-    bwCombo_->setFixedWidth(120);
+    bwCombo_->setFixedWidth(132);
     bwLayout->addWidget(bwCombo_);
     bwLayout->addWidget(fieldLabel("kHz", "kHz"));
     bwLayout->addSpacing(10);
@@ -442,7 +448,7 @@ QFrame *LoRaForm::buildParameterCard()
     for (int sf = 5; sf <= 12; ++sf)
         sfCombo_->addItem(QString::number(sf), sf);
     sfCombo_->setCurrentIndex(sfCombo_->findData(7));
-    sfCombo_->setFixedWidth(62);
+    sfCombo_->setFixedWidth(72);
     bwLayout->addWidget(sfCombo_);
     bwLayout->addStretch(1);
     grid->addWidget(bwRow, 3, 1, 1, 2);
@@ -527,7 +533,7 @@ QFrame *LoRaForm::buildDutyCard()
     tonSpin_->setSingleStep(10);
     tonSpin_->setValue(480);
     tonSpin_->setSuffix(QStringLiteral(" us"));
-    tonSpin_->setMinimumWidth(120);
+    tonSpin_->setMinimumWidth(132);
     row->addWidget(tonSpin_);
     row->addWidget(fieldLabel("Toff", "Toff"));
     toffSpin_ = new QSpinBox;
@@ -535,7 +541,7 @@ QFrame *LoRaForm::buildDutyCard()
     toffSpin_->setSingleStep(10);
     toffSpin_->setValue(800);
     toffSpin_->setSuffix(QStringLiteral(" us"));
-    toffSpin_->setMinimumWidth(120);
+    toffSpin_->setMinimumWidth(132);
     row->addWidget(toffSpin_);
     auto *percent = new QLabel;
     percent->setObjectName(QStringLiteral("fieldStrong"));
@@ -604,7 +610,7 @@ QFrame *LoRaForm::buildPacketCard()
     payloadEdit_->setPlaceholderText(text("留空则固件发送 \"FCC\"", "Empty sends \"FCC\""));
     payloadEdit_->setMaxLength(kMaxPayloadLength);
     payloadEdit_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    payloadEdit_->setMinimumWidth(320);
+    payloadEdit_->setMinimumWidth(360);
     row->addWidget(payloadEdit_, 1);
     subgPacket_ = pushButton("Sub-G 发包", "Sub-G TX", "txButton");
     subgPacket_->setToolTip(QStringLiteral("tx_subg_pkt [text]"));
@@ -695,7 +701,7 @@ QFrame *LoRaForm::buildLogCard()
     logView_->setReadOnly(true);
     logView_->setMaximumBlockCount(4000);
     logView_->setLineWrapMode(QPlainTextEdit::NoWrap);
-    logView_->setFont(QFont(QStringLiteral("Consolas"), 11));
+    logView_->setFont(QFont(QStringLiteral("Consolas"), 12));
     card.body->addWidget(logView_, 1);
 
     connect(clearLogButton_, &QPushButton::clicked, this, [this] {
@@ -836,13 +842,13 @@ QString LoRaForm::helpHtml() const
     }
 
     const QString section = QStringLiteral(
-        "<p style=\"font-size:14px;font-weight:bold;color:#4f7a12;\">%1</p>");
+        "<p style=\"font-size:17px;font-weight:bold;color:#4f7a12;\">%1</p>");
     const QString body = QStringLiteral("<p>%1</p>");
     const QString bullet = QStringLiteral("<li>%1</li>");
 
     QString html;
-    html += QStringLiteral("<div style=\"font-size:14px;color:#2c3327;\">");
-    html += QStringLiteral("<p style=\"font-size:16px;font-weight:bold;color:#20261a;\">%1</p>")
+    html += QStringLiteral("<div style=\"font-size:16px;color:#2c3327;\">");
+    html += QStringLiteral("<p style=\"font-size:19px;font-weight:bold;color:#20261a;\">%1</p>")
                 .arg(text("使用说明 · M19 LoRa FCC 上位机",
                           "How to use · M19 LoRa FCC tool"));
     html += QStringLiteral("<p style=\"color:#8a9184;\">%1</p>")
@@ -1614,10 +1620,10 @@ void LoRaForm::setHeaders()
                                                           << QStringLiteral("SNR (dB)")
                                                           << QStringLiteral("长度")
                                                           << QStringLiteral("载荷"));
-    rxTable_->setColumnWidth(0, 52);
-    rxTable_->setColumnWidth(1, 86);
-    rxTable_->setColumnWidth(2, 82);
-    rxTable_->setColumnWidth(3, 58);
+    rxTable_->setColumnWidth(0, 60);
+    rxTable_->setColumnWidth(1, 112);
+    rxTable_->setColumnWidth(2, 96);
+    rxTable_->setColumnWidth(3, 68);
 }
 
 void LoRaForm::appendLog(const QString &message, const QString &color)
@@ -1847,4 +1853,8 @@ void LoRaForm::setEnglish(bool english)
     updateActivityLabel();
     updateDeviceStateLabel();
     updateRxCountLabel();
+
+    // The "no port found" entry is built inside refreshPorts(), so the list has
+    // to be rebuilt whenever the language changes.
+    refreshPorts();
 }

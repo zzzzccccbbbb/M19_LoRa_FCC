@@ -1,6 +1,6 @@
 # M19 LoRa FCC 上位机
 
-Windows 串口工具，用于测试 `m19_lora_fcc` 固件（ESP32-S3 + LR2021）。Qt 5.4.0 + MinGW 4.9.1 构建，运行目录 `Bin`。
+Windows 串口工具，用于测试 `m19_lora_fcc` 固件（ESP32-S3 + LR2021）。Qt 6.12.1 + MinGW 15.1.0 构建（64 位），运行目录 `Bin`。
 
 只做 LoRa FCC：原先模板里的 IMU、摄像头、音频、LED、STM32G431 烧录、Pitch/Yaw 产测、Wi-Fi、蓝牙等 ADB 页面已全部移除，不再依赖 ADB 和 RV1126 主板。
 
@@ -26,7 +26,7 @@ Windows 串口工具，用于测试 `m19_lora_fcc` 固件（ESP32-S3 + LR2021）
 | 日志 | 原始收发记录，可清空、保存 | — |
 | 使用说明 | 内置帮助：连接步骤、页面分工、完整指令表、默认参数、操作要点、常见问题 | — |
 
-界面是浅色主题（白卡片 + 黄绿强调色），字号统一在 13–17px，标签页用绿色下划线表示当前页。「使用说明」页把固件指令集和操作步骤都写在程序里，断网也能查；切换中英文时该页内容同步切换。
+界面是浅色主题（白卡片 + 黄绿强调色），正文 15–16px、卡片标题 16px、窗口标题 20px，标签页用绿色下划线表示当前页。「使用说明」页把固件指令集和操作步骤都写在程序里，断网也能查；切换中英文时该页内容同步切换。
 
 顶部状态条常驻，显示链路状态（未连接 / 等提示符 / 就绪）和当前射频状态，右侧「停止发射 / 接收」按钮会根据当前模式自动补 `stop_tx` 或 `stop_rx`。
 
@@ -88,25 +88,48 @@ Windows 串口工具，用于测试 `m19_lora_fcc` 固件（ESP32-S3 + LR2021）
 
 ## 构建
 
-用 Qt Creator 打开 `M19LoRaFcc.pro`，选 Qt 5.4.0 MinGW 32 位套件，Release 输出 `Bin/M19-LoRaFcc.exe`。需要 `QT += serialport` 模块，运行前确认 `Bin\Qt5SerialPort.dll` 存在（编译机上是 `E:\SoftWord\QT\5.4\mingw491_32\bin\Qt5SerialPort.dll`）。
+Qt 6.12.1 + MinGW 15.1.0（64 位），Release 输出 `Bin/M19-LoRaFcc.exe`。
 
-### 构建路径要求（必须看）
-
-Qt 5.4 的 `qmake.exe` 处理不了**绝对路径里的中文**。工程放在 `D:\Workdata\M19项目\03_测试与生产\Lora上位机` 时，Qt Creator 传绝对路径会报：
-
-```
-Cannot find file: D:\Workdata\M19项目\03_测试与生产\Lora上位机\M19LoRaFcc.pro.
+```bat
+build.bat                :: qmake + mingw32-make，生成 build-qt6\ 并输出到 Bin
+deploy.bat               :: windeployqt + MinGW 运行库，收进 Bin，并清掉残留的 Qt5 DLL
 ```
 
-同一个工程在命令行用相对路径 `qmake M19LoRaFcc.pro` 却能成功，所以这不是文件缺失。不用搬工程，给它在英文位置开一个目录联接即可（文件实际位置不变）：
+两个脚本都支持换目录：`build.bat "<Qt 目录>" "<MinGW 目录>"`。也可以直接用 Qt Creator 打开 `M19LoRaFcc.pro`，选「Qt 6.12.1 MinGW 64-bit」套件构建。
+
+### Qt Serial Port 模块（换机器必看）
+
+Qt 6 把 `serialport` 拆成了附加库，默认安装里没有。本机的 6.12.1 是评估版安装，维护工具当时读不到在线仓库（`search` 连已装的 qtcharts 都搜不到），补装命令返回 `Component(s) not found`，所以这个模块是**按官方 `v6.12.1` 源码编译后装进 Qt 目录**的：
+
+```bat
+git clone --depth 1 --branch v6.12.1 https://code.qt.io/qt/qtserialport.git
+qt-cmake.bat -S qtserialport -B qtserialport\build -G Ninja ^
+    -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ^
+    -DCMAKE_INSTALL_PREFIX=E:/SoftWord/QT/6.12.1/mingw_64
+ninja -C qtserialport\build install
+```
+
+装完 `mingw_64\bin\Qt6SerialPort.dll` 和 `mkspecs\modules\qt_lib_serialport.pri` 都在，`QT += serialport` 即可正常工作。换机器时如果维护工具能勾到「Qt 6.12.1 → Additional Libraries → Qt Serial Port」，直接勾选，不用编源码。
+
+### 平台要求
+
+- Qt 6 只支持 **Windows 10 及以上**，且这套 MinGW 套件编出来是 **64 位**（旧 Qt 5.4 版本是 32 位）。
+- 客户机器若是 Win7 或 32 位系统，只能退回 Qt 5 套件编译：`.pro` 里对 Qt 5 保留了 `c++11` 分支，代码用 `QT_VERSION >= 5.8` 区分了 `QSerialPort` 的旧 `error` 信号和新 `errorOccurred`，同一份源码两边都能编。
+
+### 构建路径（Qt 6 已无中文路径限制）
+
+Qt 5.4 的 `qmake.exe` 处理不了含中文的绝对路径（会报 `Cannot find file: D:\Workdata\M19项目\...`）。Qt 6.12.1 已无此问题，本次直接在 `D:\Workdata\M19项目\03_测试与生产\Lora上位机` 下用 `qmake` + `mingw32-make` 编译通过。若仍想用英文入口，目录联接依然有效：
 
 ```bat
 mklink /J D:\Workdata\M19_LoRa_FCC "D:\Workdata\M19项目\03_测试与生产\Lora上位机"
 ```
 
-之后在 Qt Creator 里从 `D:\Workdata\M19_LoRa_FCC\M19LoRaFcc.pro` 打开工程。已验证该入口下 `qmake` + `mingw32-make` 能完整编译并启动。
+### 从 Qt 5.4 迁到 Qt 6.12.1 改了什么
 
-Qt 5.4 不认识 Windows 10 版本号，控制台那行 `Qt: Untested Windows version 10.0 detected!` 是警告，可以忽略。
+1. `M19LoRaFcc.pro`：`c++11` → Qt6 用 `c++17`（Qt 6 强制要求）。
+2. `src/loraform.cpp`：`QSerialPort::error` 信号在 Qt 6 已删除，改成 `errorOccurred`，并用 `QT_VERSION` 宏保住 Qt 5 兼容。
+3. `src/main.cpp`：Qt 6 强制开启高 DPI 缩放，原来固定 `resize(1320, 920)` 在 125%/150% 的笔记本上会超出屏幕（这台机器 150% 缩放下只有 1371×771 的可用逻辑区域）。改为按 `QScreen::availableGeometry()` 自适应：放得下就用 1320×920，放不下就按可用区域收缩并居中，最小 980×620。
+4. 编出来是 64 位 exe，`Bin` 里的 Qt5 DLL 由 `deploy.bat` 自动清理。
 
 ### 界面自检参数
 

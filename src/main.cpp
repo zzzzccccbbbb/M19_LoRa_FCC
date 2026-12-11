@@ -8,6 +8,7 @@
 #include <QFrame>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QScreen>
 #include <QSettings>
 #include <QTimer>
 #include <QVBoxLayout>
@@ -94,12 +95,33 @@ public:
                 });
 
         retranslate();
-        resize(1220, 860);
+        fitToScreen();
     }
 
     void selectTab(int index) { lora_->setActiveTab(index); }
 
 private:
+    // Qt 6 always scales for the desktop DPI, so a fixed 1320x920 would run off
+    // the screen on a 150% laptop. Keep the preferred size when it fits and
+    // shrink to the available area otherwise.
+    void fitToScreen()
+    {
+        const QSize preferred(1320, 920);
+        QSize target = preferred;
+        if (const QScreen *screen = QGuiApplication::primaryScreen()) {
+            const QRect avail = screen->availableGeometry();
+            target.setWidth(qMin(preferred.width(), avail.width() - 48));
+            target.setHeight(qMin(preferred.height(), avail.height() - 72));
+            setMinimumSize(qMin(980, target.width()), qMin(620, target.height()));
+            resize(target);
+            move(avail.center() - QPoint(target.width() / 2, target.height() / 2));
+            return;
+        }
+        setMinimumSize(980, 620);
+        resize(target);
+    }
+
+
     void retranslate()
     {
         title_->setText(QString::fromLatin1(AppTitle));
@@ -124,7 +146,7 @@ int main(int argc, char **argv)
     QApplication app(argc, argv);
     app.setOrganizationName(QStringLiteral("Faust"));
     app.setApplicationName(QString::fromLatin1(AppTitle));
-    app.setFont(QFont(QStringLiteral("Microsoft YaHei UI"), 10));
+    app.setFont(QFont(QStringLiteral("Microsoft YaHei UI"), 11));
     if (!QDir().mkpath(appDataDirectory()))
         qWarning("Could not create the M19-LoRaFcc data directory");
     migrateLegacySettings();
@@ -136,13 +158,13 @@ int main(int argc, char **argv)
     MainWindow window(english);
     window.setStyleSheet(QStringLiteral(
         "QWidget#root{background:#f6f7f4;}"
-        "QLabel#title{font-size:17px;font-weight:bold;color:#1b2116;}"
-        "QLabel#subtitle{font-size:13px;color:#7a8273;}"
-        "QLabel#languageLabel{font-size:13px;color:#7a8273;}"
+        "QLabel#title{font-size:20px;font-weight:bold;color:#1b2116;}"
+        "QLabel#subtitle{font-size:15px;color:#7a8273;}"
+        "QLabel#languageLabel{font-size:15px;color:#7a8273;}"
         "QFrame#headerLine{background:#e4e7de;border:0px;}"
-        "QComboBox{background:#ffffff;color:#242b1c;font-size:13px;border:1px solid #dcdfd4;"
-        "border-radius:6px;min-height:28px;padding:1px 8px;}"
-        "QComboBox QAbstractItemView{background:#ffffff;color:#242b1c;font-size:13px;"
+        "QComboBox{background:#ffffff;color:#242b1c;font-size:15px;border:1px solid #dcdfd4;"
+        "border-radius:6px;min-height:32px;padding:2px 8px;}"
+        "QComboBox QAbstractItemView{background:#ffffff;color:#242b1c;font-size:15px;"
         "border:1px solid #dcdfd4;selection-background-color:#eef7d4;selection-color:#242b1c;}"));
     window.show();
 
