@@ -28,8 +28,9 @@ class QTimer;
 class QVBoxLayout;
 QT_END_NAMESPACE
 
-// LoRa FCC page: ESP32-S3 (m19_lora_fcc) over USB Serial/JTAG using the
-// firmware's plain-text line protocol. One radio activity at a time.
+// LoRa FCC page: ESP32-S3 (m19/w15/w16 lora_fcc firmware family) over USB
+// Serial/JTAG using the firmware's plain-text line protocol. One radio
+// activity at a time.
 class LoRaForm : public QWidget {
     Q_OBJECT
 public:

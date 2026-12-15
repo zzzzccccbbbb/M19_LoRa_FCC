@@ -849,13 +849,14 @@ QString LoRaForm::helpHtml() const
     QString html;
     html += QStringLiteral("<div style=\"font-size:16px;color:#2c3327;\">");
     html += QStringLiteral("<p style=\"font-size:19px;font-weight:bold;color:#20261a;\">%1</p>")
-                .arg(text("使用说明 · M19 LoRa FCC 上位机",
-                          "How to use · M19 LoRa FCC tool"));
+                .arg(text("使用说明 · Meshnology LoRa FCC 上位机",
+                          "How to use · Meshnology LoRa FCC tool"));
     html += QStringLiteral("<p style=\"color:#8a9184;\">%1</p>")
-                .arg(text("ESP32-S3（固件 m19_lora_fcc）通过 USB Serial/JTAG 以纯文本行通信。"
-                          "上位机只下发文本指令，不使用二进制帧。",
-                          "The ESP32-S3 (firmware m19_lora_fcc) talks over USB Serial/JTAG with plain "
-                          "text lines. The tool only sends text commands, no binary framing."));
+                .arg(text("ESP32-S3（固件 m19_lora_fcc / w15_lora_fcc / w16_lora_fcc）通过 "
+                          "USB Serial/JTAG 以纯文本行通信。上位机只下发文本指令，不使用二进制帧。",
+                          "The ESP32-S3 (firmware m19_lora_fcc / w15_lora_fcc / w16_lora_fcc) talks "
+                          "over USB Serial/JTAG with plain text lines. The tool only sends text "
+                          "commands, no binary framing."));
 
     // 1 · connection
     html += section.arg(text("1 · 连接", "1 · Connect"));

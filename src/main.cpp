@@ -15,9 +15,11 @@
 
 namespace {
 
-const char *AppTitle = "M19 LoRa FCC Test";
-const char *IniFileName = "M19-LoRaFcc.ini";
-const char *LegacyIniFileName = "RV1126-Test.ini";
+const char *AppTitle = "Meshnology LoRa FCC Test";
+const char *IniFileName = "Meshnology-LoRaFcc.ini";
+// Settings files written by earlier versions (M19 build and the original
+// RV1126 tool); read once so the language choice survives the rename.
+const char *LegacyIniFileNames[] = {"M19-LoRaFcc.ini", "RV1126-Test.ini"};
 
 QString iniPath()
 {
@@ -30,13 +32,16 @@ void migrateLegacySettings()
     const QString target = iniPath();
     if (QFile::exists(target))
         return;
-    const QString sources[] = {
-        appDataDirectory() + QStringLiteral("/") + QString::fromLatin1(LegacyIniFileName),
-        QApplication::applicationDirPath() + QStringLiteral("/") + QString::fromLatin1(LegacyIniFileName),
-    };
-    for (const QString &source : sources) {
-        if (QFile::exists(source) && QFile::copy(source, target))
-            return;
+    for (const char *legacyName : LegacyIniFileNames) {
+        const QString sources[] = {
+            appDataDirectory() + QStringLiteral("/") + QString::fromLatin1(legacyName),
+            QApplication::applicationDirPath() + QStringLiteral("/")
+                + QString::fromLatin1(legacyName),
+        };
+        for (const QString &source : sources) {
+            if (QFile::exists(source) && QFile::copy(source, target))
+                return;
+        }
     }
 }
 
@@ -148,7 +153,7 @@ int main(int argc, char **argv)
     app.setApplicationName(QString::fromLatin1(AppTitle));
     app.setFont(QFont(QStringLiteral("Microsoft YaHei UI"), 11));
     if (!QDir().mkpath(appDataDirectory()))
-        qWarning("Could not create the M19-LoRaFcc data directory");
+        qWarning("Could not create the Meshnology-LoRaFcc data directory");
     migrateLegacySettings();
 
     const QSettings settings(iniPath(), QSettings::IniFormat);
@@ -168,7 +173,7 @@ int main(int argc, char **argv)
         "border:1px solid #dcdfd4;selection-background-color:#eef7d4;selection-color:#242b1c;}"));
     window.show();
 
-    // Dev helper: `M19-LoRaFcc.exe --screenshot out.png` renders the window once
+    // Dev helper: `Meshnology-LoRaFcc.exe --screenshot out.png` renders the window once
     // and exits, so the layout can be checked without an external capture tool.
     const QStringList arguments = app.arguments();
     const int tabIndex = arguments.indexOf(QStringLiteral("--tab"));

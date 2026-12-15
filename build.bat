@@ -1,6 +1,6 @@
 @echo off
 rem ============================================================
-rem  Build M19-LoRaFcc with Qt 6 (MinGW 64-bit).
+rem  Build Meshnology-LoRaFcc with Qt 6 (MinGW 64-bit).
 rem  Usage: build.bat [Qt dir] [MinGW dir]
 rem  Defaults:
 rem    Qt    E:\SoftWord\QT\6.12.1\mingw_64
@@ -32,7 +32,7 @@ echo [1/3] qmake ...
 if not exist "%BUILD%" mkdir "%BUILD%"
 set "PATH=%MINGW%\bin;%QTDIR%\bin;%PATH%"
 pushd "%BUILD%"
-"%QTDIR%\bin\qmake.exe" "%ROOT%\M19LoRaFcc.pro" -spec win32-g++ "CONFIG+=release"
+"%QTDIR%\bin\qmake.exe" "%ROOT%\MeshnologyLoRaFcc.pro" -spec win32-g++ "CONFIG+=release"
 if errorlevel 1 (
     echo [x] qmake failed - is Qt Serial Port installed?
     popd
@@ -49,10 +49,10 @@ if errorlevel 1 (
 popd
 
 echo [3/3] result ...
-if exist "%ROOT%\Bin\M19-LoRaFcc.exe" (
-    for %%F in ("%ROOT%\Bin\M19-LoRaFcc.exe") do echo     OK   %%~nxF  %%~zF bytes
+if exist "%ROOT%\Bin\Meshnology-LoRaFcc.exe" (
+    for %%F in ("%ROOT%\Bin\Meshnology-LoRaFcc.exe") do echo     OK   %%~nxF  %%~zF bytes
 ) else (
-    echo     MISS Bin\M19-LoRaFcc.exe
+    echo     MISS Bin\Meshnology-LoRaFcc.exe
     exit /b 1
 )
 

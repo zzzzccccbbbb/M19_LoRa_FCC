@@ -9,7 +9,7 @@ greaterThan(QT_MAJOR_VERSION, 5) {
     CONFIG += c++11
 }
 
-TARGET = M19-LoRaFcc
+TARGET = Meshnology-LoRaFcc
 DESTDIR = $$PWD/Bin
 
 SOURCES += src/main.cpp src/loraform.cpp

@@ -27,8 +27,8 @@ if not exist "%QTDIR%\bin\windeployqt.exe" (
     echo [x] windeployqt.exe not found in "%QTDIR%\bin"
     exit /b 1
 )
-if not exist "%BIN%\M19-LoRaFcc.exe" (
-    echo [x] "%BIN%\M19-LoRaFcc.exe" not found - run build.bat first
+if not exist "%BIN%\Meshnology-LoRaFcc.exe" (
+    echo [x] "%BIN%\Meshnology-LoRaFcc.exe" not found - run build.bat first
     exit /b 1
 )
 
@@ -37,7 +37,7 @@ echo Qt %QTMAJOR% from "%QTDIR%"
 echo [1/4] windeployqt: collecting Qt runtime ...
 set "PATH=%QTDIR%\bin;%PATH%"
 if "%QTMAJOR%"=="6" set "PATH=%MINGW%\bin;%PATH%"
-"%QTDIR%\bin\windeployqt.exe" --release --no-translations --compiler-runtime "%BIN%\M19-LoRaFcc.exe"
+"%QTDIR%\bin\windeployqt.exe" --release --no-translations --compiler-runtime "%BIN%\Meshnology-LoRaFcc.exe"
 if errorlevel 1 (
     echo [x] windeployqt failed
     exit /b 1
@@ -82,5 +82,5 @@ if "%QTMAJOR%"=="6" (
 )
 
 echo.
-echo Done. Run: %BIN%\M19-LoRaFcc.exe
+echo Done. Run: %BIN%\Meshnology-LoRaFcc.exe
 endlocal

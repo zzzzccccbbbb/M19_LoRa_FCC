@@ -1,13 +1,13 @@
-# M19 LoRa FCC 上位机
+# Meshnology LoRa FCC 上位机
 
-Windows 串口工具，用于测试 `m19_lora_fcc` 固件（ESP32-S3 + LR2021）。Qt 6.12.1 + MinGW 15.1.0 构建（64 位），运行目录 `Bin`。
+Windows 串口工具，用于测试 `m19_lora_fcc` / `w15_lora_fcc` / `w16_lora_fcc` 固件（ESP32-S3 + LR2021，串口协议一致，同一套上位机通用）。Qt 6.12.1 + MinGW 15.1.0 构建（64 位），运行目录 `Bin`。
 
 只做 LoRa FCC：原先模板里的 IMU、摄像头、音频、LED、STM32G431 烧录、Pitch/Yaw 产测、Wi-Fi、蓝牙等 ADB 页面已全部移除，不再依赖 ADB 和 RV1126 主板。
 
 ## 快速开始
 
 1. 用 USB 线连接 **ESP32-S3 的 USB 口**（USB Serial/JTAG，不是 UART 口），上电后固件停在 `esp32>` 等待命令。
-2. 双击 `Bin/M19-LoRaFcc.exe`。
+2. 双击 `Bin/Meshnology-LoRaFcc.exe`。
 3. 进「串口连接」页 → 点「刷新」→ 下拉里选带 `USB Serial/JTAG` 或 `Espressif` 描述的 COM 口 → 点「打开」。
 4. 连接后默认自动发一次 `status`，顶部状态条变绿显示 `● 就绪 esp32>` 即可开始测试。
 
@@ -83,23 +83,29 @@ Windows 串口工具，用于测试 `m19_lora_fcc` 固件（ESP32-S3 + LR2021）
 ## 日志与配置
 
 - 每次打开串口，在 `Data/lora_<COM>_<时间>.log` 实时写原始收发记录；「日志」页可另存。
-- 界面配置存 `Data/LoRaFcc.ini`（端口、波特率、载荷、自动 status）；语言选择存 `Data/M19-LoRaFcc.ini`。
+- 界面配置存 `Data/LoRaFcc.ini`（端口、波特率、载荷、自动 status）；语言选择存 `Data/Meshnology-LoRaFcc.ini`（旧版的 `M19-LoRaFcc.ini` 会自动迁移）。
 - 从旧版本升级时，会自动把 `Data/RV1126-Test.ini` 的语言设置迁移过来。
 
 ## 构建
 
-Qt 6.12.1 + MinGW 15.1.0（64 位），Release 输出 `Bin/M19-LoRaFcc.exe`。
+Qt 6.12.1 + MinGW 15.1.0（64 位），Release 输出 `Bin/Meshnology-LoRaFcc.exe`。
 
 ```bat
 build.bat                :: qmake + mingw32-make，生成 build-qt6\ 并输出到 Bin
 deploy.bat               :: windeployqt + MinGW 运行库，收进 Bin，并清掉残留的 Qt5 DLL
 ```
 
-两个脚本都支持换目录：`build.bat "<Qt 目录>" "<MinGW 目录>"`。也可以直接用 Qt Creator 打开 `M19LoRaFcc.pro`，选「Qt 6.12.1 MinGW 64-bit」套件构建。
+两个脚本都支持换目录：`build.bat "<Qt 目录>" "<MinGW 目录>"`。也可以直接用 Qt Creator 打开 `MeshnologyLoRaFcc.pro`，选「Qt 6.12.1 MinGW 64-bit」套件构建。
 
 ### Qt Serial Port 模块（换机器必看）
 
-Qt 6 把 `serialport` 拆成了附加库，默认安装里没有。本机的 6.12.1 是评估版安装，维护工具当时读不到在线仓库（`search` 连已装的 qtcharts 都搜不到），补装命令返回 `Component(s) not found`，所以这个模块是**按官方 `v6.12.1` 源码编译后装进 Qt 目录**的：
+Qt 6 把 `serialport` 拆成了附加库，默认安装里没有，装的时候必须手动勾上：
+
+> Qt 6.12.1 → **Additional Libraries → Qt Serial Port**
+
+装好后 `mingw_64\bin\Qt6SerialPort.dll` 与 `mkspecs\modules\qt_lib_serialport.pri` 都在，`QT += serialport` 即可正常工作。缺这个包时 `qmake` 会报 `Unknown module(s) in QT: serialport`。
+
+如果维护工具连不上在线仓库（补装会返回 `Component(s) not found`），可以按官方 `v6.12.1` 源码自己编一份装进 Qt 目录：
 
 ```bat
 git clone --depth 1 --branch v6.12.1 https://code.qt.io/qt/qtserialport.git
@@ -109,7 +115,11 @@ qt-cmake.bat -S qtserialport -B qtserialport\build -G Ninja ^
 ninja -C qtserialport\build install
 ```
 
-装完 `mingw_64\bin\Qt6SerialPort.dll` 和 `mkspecs\modules\qt_lib_serialport.pri` 都在，`QT += serialport` 即可正常工作。换机器时如果维护工具能勾到「Qt 6.12.1 → Additional Libraries → Qt Serial Port」，直接勾选，不用编源码。
+### 授权（对外发包前必看）
+
+本机 Qt 6.12.1 为 **Open Source（LGPLv3/GPLv3）** 安装，`E:\SoftWord\QT\licenseInfo.txt` 应为 `License type [Opensource]`。编译日志里不应再出现 `Cannot acquire license to use qtframework`。
+
+客户交付包按 LGPL 的三条底线执行：动态链接 Qt（不静态链接）、随包附 `Licenses\` 下的 LGPLv3/GPLv3 文本、不阻碍客户替换 `Qt6*.dll` 后重新运行（保留 `qt.conf`，不要重命名 DLL）。
 
 ### 平台要求
 
@@ -126,7 +136,7 @@ mklink /J D:\Workdata\M19_LoRa_FCC "D:\Workdata\M19项目\03_测试与生产\Lor
 
 ### 从 Qt 5.4 迁到 Qt 6.12.1 改了什么
 
-1. `M19LoRaFcc.pro`：`c++11` → Qt6 用 `c++17`（Qt 6 强制要求）。
+1. `MeshnologyLoRaFcc.pro`：`c++11` → Qt6 用 `c++17`（Qt 6 强制要求）。
 2. `src/loraform.cpp`：`QSerialPort::error` 信号在 Qt 6 已删除，改成 `errorOccurred`，并用 `QT_VERSION` 宏保住 Qt 5 兼容。
 3. `src/main.cpp`：Qt 6 强制开启高 DPI 缩放，原来固定 `resize(1320, 920)` 在 125%/150% 的笔记本上会超出屏幕（这台机器 150% 缩放下只有 1371×771 的可用逻辑区域）。改为按 `QScreen::availableGeometry()` 自适应：放得下就用 1320×920，放不下就按可用区域收缩并居中，最小 980×620。
 4. 编出来是 64 位 exe，`Bin` 里的 Qt5 DLL 由 `deploy.bat` 自动清理。
@@ -136,7 +146,7 @@ mklink /J D:\Workdata\M19_LoRa_FCC "D:\Workdata\M19项目\03_测试与生产\Lor
 程序支持两个只在排查界面时用的参数，正常使用不需要：
 
 ```bat
-M19-LoRaFcc.exe --tab 7 --screenshot out.png
+Meshnology-LoRaFcc.exe --tab 7 --screenshot out.png
 ```
 
 `--tab N` 指定打开后切到第 N 个页（0 = 串口连接 … 7 = 使用说明），`--screenshot <路径>` 渲染一次窗口存成 PNG 后自动退出，方便在没有截图工具的环境里核对排版。
